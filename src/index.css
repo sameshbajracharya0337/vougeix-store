@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f0f0f;
+  --color-ink-soft: #1a1a1a;
+  --color-ink-muted: #2d2d2d;
+
+  --color-paper: #fafaf8;
+  --color-paper-warm: #f5f3ef;
+  --color-paper-pure: #ffffff;
+
+  --color-sand: #c9b49a;
+  --color-sand-light: #e0d4c4;
+  --color-sand-dark: #a8916e;
+
+  --color-mist: #e8e4de;
+  --color-mist-dark: #d4cec7;
+
+  --color-ash: #6b6560;
+  --color-ash-light: #9a948f;
+
+  --color-success: #2d7a4f;
+  --color-success-bg: #edf7f1;
+
+  --color-warning: #b85c00;
+  --color-warning-bg: #fff4e5;
+
+  --color-danger: #c0392b;
+  --color-danger-bg: #fdf2f1;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ===========================
+   VOGUE.IX Custom Utilities
+   =========================== */
+
+/* Layout */
+.container-page {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Typography */
+.label-caps {
+  @apply text-xs font-body font-semibold uppercase tracking-widest text-ash;
+}
+
+.editorial-heading {
+  @apply font-display font-medium tracking-tight;
+}
+
+/* Product Card */
+.product-card {
+  @apply relative overflow-hidden bg-paper-warm cursor-pointer;
+}
+.product-card-image {
+  @apply w-full aspect-[3/4] object-cover transition-transform duration-700;
+}
+.product-card:hover .product-card-image {
+  @apply scale-105;
+}
+
+/* Skeleton */
+.skeleton {
+  @apply bg-gradient-to-r from-mist via-paper-warm to-mist bg-[length:200%_100%] animate-pulse rounded;
+}
+
+/* Divider */
+.divider {
+  @apply border-t border-mist;
+}
+
+/* Badge */
+@utility badge {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-xs font-semibold uppercase tracking-wide;
+}
+.badge-sand {
+  @apply badge bg-sand/20 text-sand-dark;
+}
+.badge-success {
+  @apply badge bg-success-bg text-success;
+}
+.badge-warning {
+  @apply badge bg-warning-bg text-warning;
+}
+.badge-danger {
+  @apply badge bg-danger-bg text-danger;
+}
+.badge-mist {
+  @apply badge bg-mist text-ash;
+}
+
+/* Status pills */
+.status-pending    { @apply badge bg-mist text-ash; }
+.status-confirmed  { @apply badge bg-blue-50 text-blue-700; }
+.status-processing { @apply badge bg-warning-bg text-warning; }
+.status-shipped    { @apply badge bg-purple-50 text-purple-700; }
+.status-delivered  { @apply badge bg-success-bg text-success; }
+.status-cancelled  { @apply badge bg-danger-bg text-danger; }
+.status-returned   { @apply badge bg-orange-50 text-orange-700; }
+
+/* Form inputs */
+@utility input-base {
+  @apply w-full border border-mist bg-paper-pure px-3 py-2.5 text-sm text-ink placeholder:text-ash
+         focus:outline-none focus:ring-2 focus:ring-sand focus:border-sand
+         transition-colors duration-150 rounded-none;
+}
+.input-error {
+  @apply border-danger focus:ring-danger;
+}
+.label-base {
+  @apply block text-xs font-semibold uppercase tracking-widest text-ash mb-1.5;
+}
+
+/* Toasts */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+
+/* Buttons */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 font-body font-semibold text-sm
+         uppercase tracking-widest transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primary {
+  @apply btn bg-ink text-paper-pure px-6 py-3
+         hover:bg-ink-soft active:scale-[0.98];
+}
+.btn-secondary {
+  @apply btn bg-transparent border border-ink text-ink px-6 py-3
+         hover:bg-ink hover:text-paper-pure active:scale-[0.98];
+}
+.btn-ghost {
+  @apply btn bg-transparent text-ink px-3 py-2
+         hover:bg-mist active:scale-[0.98];
+}
+.btn-sand {
+  @apply btn bg-sand text-ink-soft px-6 py-3
+         hover:bg-sand-dark active:scale-[0.98];
+}
+.btn-danger {
+  @apply btn bg-danger text-white px-6 py-3
+         hover:opacity-90 active:scale-[0.98];
+}
+.btn-sm {
+  @apply px-4 py-2 text-xs;
+}
+.btn-lg {
+  @apply px-8 py-4 text-base;
+}
+.btn-icon {
+  @apply btn p-2.5 hover:bg-mist rounded-full;
+}
+
+/* Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
